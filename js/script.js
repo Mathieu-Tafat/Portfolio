@@ -657,6 +657,12 @@ document.addEventListener('DOMContentLoaded', function () {
           text: "Affiche d'un joueur du PSG, Désiré Doué, avec une référence à Axel Blaze d'Inazuma Eleven."
         },
         {
+          src: "img/affiche/monterenhaut.png",
+          medias: ["img/affiche/monterenhaut.png", "img/affiche/monterenhaut_3d.png"],
+          caption: "MONTER EN HAUT",
+          text: "Affiche réalisée à partir d'un rendu 3D sur Blender, puis sur Photoshop pour traiter les couleurs et la typographie. "
+        },
+        {
           src: "img/edition/1173.png",
           caption: "117³ - Exposition",
           text: "Affiche et supports de communication réalisés dans le cadre d'un workshop de Licence 2 Arts Plastiques consacré à la curation et à l'exposition collective des travaux des étudiant·es. Chargé de l'affiche après avoir exprimé mon intérêt pour le graphisme, j'ai travaillé avec le groupe pour construire une proposition commune. Le titre 117³ faisait référence au temps passé dans notre atelier durant une semaine, et j'ai choisi de représenter ce nombre par une photographie de la porte de l'atelier, vidée de son contenu. Le délai très court et la diversité des avis ont imposé de faire des choix pour aboutir à une composition cohérente. J'ai également réalisé des supports de promotion, notamment un flyer et des visuels pour les réseaux sociaux."
