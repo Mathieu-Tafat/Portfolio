@@ -766,6 +766,16 @@ document.addEventListener('DOMContentLoaded', function () {
           src: "img/3d/mouche.mp4",
           caption: "MOUCHE",
           text: "Animation suivant le périple nocturne d'une mouche dans une chambre."
+        },
+        {
+          src: "img/3d/yellow.mp4",
+          caption: "RYDEEN",
+          text: "Promenade nocturne accompagné de Rydeen par Yellow Magic Orchestra."
+        },
+        {
+          src: "img/3d/peppermint.mp4",
+          caption: "風はペパーミント",
+          text: "Le soleil se lève et illumine la scène, accompagné par Peppermint Blue de Eiichi Ohtaki."
         }
       ]
     },
