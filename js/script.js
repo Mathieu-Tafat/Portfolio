@@ -652,6 +652,12 @@ document.addEventListener('DOMContentLoaded', function () {
           text: "Affiche liée au manga Hajime no Ippo, sur le combat entre Makunouchi et Sendo, « LALLAPALOOZA ». Je l'ai réalisée en référence à l'affiche de Rocky 2, présentée en deuxième image."
         },
         {
+          src: "img/affiche/starwars3.png",
+          medias: ["img/affiche/starwars3.png", "img/affiche/starwars2.png", "img/affiche/starwars1.png"],
+          caption: "Star Wars III : La Revanche des Sith",
+          text: "Affiche du film Star Wars III, à partir d'une scène en 3D puis traitée dans Phosohop. Les trois images sont respectivement l'affiche finie, l'affiche au milieu du processus et la scène 3D dans Blender."
+        },
+        {
           src: "img/affiche/desiredoue.png",
           caption: "Désiré Doué",
           text: "Affiche d'un joueur du PSG, Désiré Doué, avec une référence à Axel Blaze d'Inazuma Eleven."
@@ -775,7 +781,7 @@ document.addEventListener('DOMContentLoaded', function () {
         {
           src: "img/3d/peppermint.mp4",
           caption: "風はペパーミント",
-          text: "Le soleil se lève et illumine la scène, accompagné par Peppermint Blue de Eiichi Ohtaki."
+          text: "Le soleil se lève et illumine la scène, accompagné par Peppermint Blue de Eiichi Oht"
         }
       ]
     },
