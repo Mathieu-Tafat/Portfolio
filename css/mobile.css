@@ -1,0 +1,36 @@
+/* ===== téléphone et web app (iPhone) ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+@media (hover: none) {
+  * { -webkit-tap-highlight-color: transparent; }
+  html, body { overscroll-behavior: none; }
+  /* encoche, Dynamic Island, barre du bas */
+  #topbar { padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-left: calc(12px + env(safe-area-inset-left, 0px)); padding-right: calc(12px + env(safe-area-inset-right, 0px)); }
+  #overlay-box { padding-top: calc(60px + env(safe-area-inset-top, 0px)); padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  #overlay-hint { top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); }
+  #project-close { top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); }
+  #project-title { top: calc(22px + env(safe-area-inset-top, 0px)); }
+  .pj-slide { padding-top: calc(64px + env(safe-area-inset-top, 0px)); padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  #project-dots { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .og-grid { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+}
+
+/* menu sur une seule ligne, qu'on fait glisser du doigt */
+@media (max-width: 768px) {
+  html:not(.lite-mode) #nav { flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none; }
+  html:not(.lite-mode) #nav .top-link { font-size: 14px; min-height: 40px; padding: 0.5em 0.7em; }
+}
+
+/* portrait : la carte s'ajuste à la hauteur disponible, sans toucher les boutons du bas */
+@media (max-width: 480px) {
+  html:not(.lite-mode) .splide__slide { height: min(58dvh, calc(100dvh - var(--topbar-h, 110px) - 130px - env(safe-area-inset-bottom, 0px))) !important; }
+}
+
+/* téléphone couché : les cartes défilent au doigt */
+@media (hover: none) and (orientation: landscape) and (max-height: 500px) {
+  html:not(.lite-mode) .splide { margin: calc(var(--topbar-h, 90px) + 8px) 0 0; width: 100%; max-width: none; transform: none; }
+  html:not(.lite-mode) .splide__track { overflow-x: auto !important; }
+  html:not(.lite-mode) .splide__list { height: auto !important; transform: none !important; gap: 12px; padding: 0 16px; }
+  html:not(.lite-mode) .splide__slide { width: 32vw !important; height: calc(100dvh - var(--topbar-h, 90px) - 80px) !important; flex-shrink: 0; margin: 0 !important; opacity: 1; }
+  html:not(.lite-mode) #btn-start { display: none; }
+}

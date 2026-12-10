@@ -1,0 +1,105 @@
+/* ===== BOUTON SOLEIL / LUNE (contour, non rempli) ===== */
+#theme-toggle { display: inline-flex; flex-shrink: 0; padding: 6px; background: none; border: 2px solid transparent; color: #fff; }
+#theme-toggle:hover, #theme-toggle:focus-visible { border-color: currentColor; }
+#theme-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ===== MODE CLAIR : couleurs à régler ici ===== */
+html.light-mode {
+  --accent: #00d5f2;   /* bleu électrique tirant sur le turquoise */
+  --accent-text: #00718a; /* version foncée, lisible en texte sur blanc */
+  --ink: #04222b;
+  --soft: #3d5a63;
+  --paper: #fff;
+  background-color: var(--paper);
+}
+/* fond clair : grandes nappes douces d'aqua et de bleu qui dérivent lentement */
+html.light-mode #bg-canvas { visibility: hidden; }
+html.light-mode body::before {
+  content: '';
+  position: fixed;
+  inset: -15%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 45% 40% at 18% 22%, rgba(0, 213, 242, 0.30), transparent 70%),
+    radial-gradient(ellipse 40% 45% at 82% 30%, rgba(74, 163, 255, 0.20), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 68% 84%, rgba(0, 230, 205, 0.24), transparent 70%),
+    radial-gradient(ellipse 35% 35% at 22% 80%, rgba(125, 220, 255, 0.28), transparent 70%),
+    #f8fdff;
+  animation: light-drift 28s ease-in-out infinite alternate;
+}
+@keyframes light-drift { to { transform: translate(5%, -4%) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { html.light-mode body::before { animation: none; } }
+html.light-mode #grain { filter: invert(1) !important; opacity: 0.025; }
+
+/* textes */
+html.light-mode :is(#theme-toggle, .top-link, #pseudo, #clock, .nav-btn, #gate-form label, #gate-input,
+  #intro-name, .titre, .og-header, .pj-text, .pj-text-caption, #project-close, .pj-arrow, #overlay-hint,
+  .og-sitelink, .og-skills-row, #notice, #perf-hint) { color: var(--ink) !important; }
+html.light-mode :is(.og-desc, .og-profile-p, .pj-text-body, .pj-text-cat, #project-title, .og-form-note,
+  .og-skills-level, .og-profile-contact-label, .og-profile-contact a, .og-profile-text::after) { color: var(--soft) !important; }
+html.light-mode :is(.top-link, #pseudo, #clock, #btn-start, .og-header, .pj-text-caption, .ticker-track span) { text-shadow: none; }
+html.light-mode .intro-big { text-shadow: 0 0 30px rgba(0, 213, 242, 0.8); }
+
+/* texte posé sur le turquoise : toujours foncé */
+html.light-mode #btn-start,
+html.light-mode .splide__slide.is-active::before,
+html.light-mode .og-cell:hover .og-cell-label,
+html.light-mode .og-cell--focused .og-cell-label { color: var(--ink); background: var(--accent); }
+html.light-mode ::selection { background: var(--accent); color: var(--ink); }
+html.light-mode .og-sitelink:hover { color: var(--accent-text) !important; }
+
+/* surfaces noires -> blanches */
+html.light-mode :is(#ticker, .splide__slide::before, .og-cell-label) { background: var(--paper); color: var(--ink); }
+html.light-mode .og-cell { background: var(--paper); }
+html.light-mode #overlay-box { background: #fff; }
+html.light-mode #project { background: rgba(255, 255, 255, 0.97); }
+html.light-mode :is(#notice, #perf-hint) { background: var(--paper); border-color: var(--ink); }
+html.light-mode .ticker-track span { color: var(--ink); }
+html.light-mode #ticker { border-top-color: rgba(4, 34, 43, 0.35); }
+html.light-mode #ticker:hover .ticker-track span { color: var(--accent-text); }
+html.light-mode .og-cell-dim { background: rgba(255, 255, 255, 0.45); }
+/* icônes teintées en bleu (supprime ces deux règles pour retrouver les couleurs d'origine) */
+html.light-mode .splide__slide .splide-bg-video { filter: grayscale(1) sepia(1) hue-rotate(150deg) saturate(3.5) brightness(1.15); }
+html.light-mode .splide__slide:not(.is-active) .splide-bg-video { filter: grayscale(1) sepia(1) hue-rotate(150deg) saturate(1.5) brightness(1.1); }
+/* cible : teintée en bleu */
+html.light-mode .target { filter: grayscale(1) sepia(1) hue-rotate(150deg) saturate(3.5) brightness(1.15); }
+
+/* contours, boutons, champs */
+html.light-mode :focus-visible { outline-color: var(--ink); }
+html.light-mode .lang-btn[aria-pressed="true"], html.light-mode .gate-lang-btn[aria-pressed="true"], html.light-mode .lite-btn { border-color: var(--ink); }
+html.light-mode .nav-btn { border-color: rgba(4, 34, 43, 0.5); }
+html.light-mode #gate-input { border-bottom-color: var(--ink); }
+html.light-mode #gate-input::placeholder { color: rgba(4, 34, 43, 0.4); }
+html.light-mode .og-contact-form :is(input, textarea, button) { background: #effcff; color: var(--ink); border-color: rgba(4, 34, 43, 0.45); }
+html.light-mode .og-contact-form button:hover { background: var(--accent); }
+html.light-mode .og-contact-status--ok { color: #176b2c; }
+html.light-mode .og-contact-status--err { color: #a8001b; }
+html.light-mode .pj-dot::before { border-color: var(--ink); }
+html.light-mode .pj-dot[aria-current="true"]::before { background: var(--ink); }
+
+/* barre de vitesse et curseur */
+html.light-mode #bgbar { --tickc: var(--ink); --trackc: var(--ink); --thumbc: var(--ink); }
+html.light-mode #bgbar.is-pressed { --thumbc: var(--accent); }
+html.light-mode #cursor .cur-out { stroke: #fff; }
+html.light-mode #cursor .cur-col path { stroke: var(--ink); }
+html.light-mode #cursor.is-hover .cur-col path { stroke: var(--accent); }
+
+/* ===== version accessible en clair ===== */
+html.light-mode.lite-mode, html.light-mode.lite-mode body { background: var(--paper); }
+html.light-mode.lite-mode #topbar { background: var(--paper); border-bottom-color: var(--ink); }
+html.light-mode.lite-mode :is(.top-link, #pseudo, #clock, .titre, .og-header, .pj-text-body, .og-desc,
+  .og-profile-p, .og-skills-row, .og-skills-level, .pj-text-cat, .og-profile-contact-label, .og-profile-contact a,
+  .og-sitelink, .og-form-note, #overlay-hint, #project-close, .pj-arrow) { color: var(--ink) !important; }
+html.light-mode.lite-mode .splide__slide { border-color: var(--ink) !important; }
+html.light-mode.lite-mode .splide__slide:is(:hover, .is-active) { background: #dff9ff; }
+html.light-mode.lite-mode .og-contact-form :is(input, textarea, button) { background: #effcff; color: var(--ink); border-color: var(--ink); }
+html.light-mode.lite-mode ::placeholder { color: var(--soft); }
+html.light-mode.lite-mode :is(.top-link, .nav-btn, .og-contact-form button):is(:hover, :focus-visible) { background: var(--accent) !important; border-color: var(--ink) !important; color: var(--ink) !important; }
+html.light-mode.lite-mode :focus-visible { outline-color: var(--ink) !important; box-shadow: 0 0 0 6px #fff; }
+html.light-mode.lite-mode .lite-btn, html.light-mode.lite-mode .lang-btn[aria-pressed="true"] { border-color: var(--ink); }
+
+/* ===== bouton en bas à gauche, centré sur la même ligne que la barre de vitesse ===== */
+#theme-toggle { position: fixed; z-index: 10; left: calc(44px + env(safe-area-inset-left, 0px)); bottom: calc(45px + env(safe-area-inset-bottom, 0px)); }
+body:has(#intro, #name-gate:not(.out), #overlay.show) #theme-toggle { visibility: hidden; }
+@media (max-width: 768px) { #theme-toggle { left: 22px; bottom: calc(17px + env(safe-area-inset-bottom, 0px)); } }
