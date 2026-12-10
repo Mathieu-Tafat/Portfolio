@@ -658,6 +658,11 @@ document.addEventListener('DOMContentLoaded', function () {
           text: "Affiche du film Star Wars III, à partir d'une scène en 3D puis traitée dans Phosohop. Les trois images sont respectivement l'affiche finie, l'affiche au milieu du processus et la scène 3D dans Blender."
         },
         {
+          src: "img/affiche/tokyogodfathers.png",
+          caption: "Tokyo Godfathers",
+          text: "Affiche du film Tokyo Godfathers de Satoshi Kon, faite dans Blender."
+        },
+        {
           src: "img/affiche/desiredoue.png",
           caption: "Désiré Doué",
           text: "Affiche d'un joueur du PSG, Désiré Doué, avec une référence à Axel Blaze d'Inazuma Eleven."
