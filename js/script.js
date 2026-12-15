@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const UI_FR = {
     introSub: 'graphiste 2d et 3d',
     gateLabel: 'Comment vous appelez-vous ?', gatePlaceholder: 'Votre prénom', gateEnter: 'Entrer', gateSkip: 'Passer',
-    visitor: 'Visiteur·rice',
+    visitor: 'Visiteur',
     liteOn: 'Version accessible', liteOff: 'Version complète',
     liteOnTitle: 'Version sobre et lisible : aucune animation, texte plus confortable',
     liteOffTitle: 'Revenir à la version complète (animations et effets)',
@@ -311,7 +311,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   setTimeout(() => { intro.classList.add('intro-visible'); }, 100);
 
-  let gateOpen = true; // tant que l'intro n'est pas terminée, le clavier ne pilote pas le site
+  let gateOpen = true; // tant que le prénom n'est pas saisi, le clavier ne pilote pas le site
 
   // =====================
   // SPLIDE INIT
@@ -900,7 +900,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Une fois l'intro terminée, on "chauffe" les vidéos en arrière-plan, quelques-unes à la fois :
+  // Pendant que le visiteur tape son prénom, on "chauffe" les vidéos en arrière-plan, quelques-unes à la fois :
   // le début de chaque vidéo est déjà en cache quand on ouvre un projet, sans surcharger l'intro.
   function warmVideosInBackground() {
     const nc = navigator.connection;
@@ -940,20 +940,11 @@ document.addEventListener('DOMContentLoaded', function () {
   const introStart = Date.now();
   let introEnded = false;
 
-  // Plus de question du prénom : à la fin de l'intro, le site s'affiche directement
-  // avec « Visiteur·rice » dans la barre du haut.
   function endIntro() {
     if (introEnded) return;
     introEnded = true;
     intro.classList.add('intro-out');
-    setTimeout(() => {
-      intro.remove();
-      gateOpen = false;      // le clavier et les clics sont actifs tout de suite
-      visitorName = '';
-      updatePseudo();
-      revealSite();
-      warmVideosInBackground();
-    }, 1000);
+    setTimeout(() => { intro.remove(); showNameGate(); warmVideosInBackground(); }, 1000);
   }
 
   const maxTimer = setTimeout(endIntro, MAX_INTRO_TIME);
@@ -964,7 +955,7 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(() => { clearTimeout(maxTimer); endIntro(); }, wait);
   });
 
-  // mode optimisé au chargement : pas d'intro, on affiche directement le site
+  // mode optimisé au chargement : pas d'intro ni de question, on affiche directement le site
   if (liteMode) {
     clearTimeout(maxTimer);
     introEnded = true;
@@ -976,7 +967,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // =====================
-  // NOM AFFICHÉ EN HAUT À DROITE
+  // QUESTION : COMMENT VOUS APPELEZ-VOUS ?
   // =====================
   function updatePseudo() { pseudoEl.textContent = visitorName || t('visitor'); fitNav(); }   // un prénom long réduit la place de la barre
 
@@ -987,6 +978,62 @@ document.addEventListener('DOMContentLoaded', function () {
       el.style.opacity = '1';
       el.style.pointerEvents = '';
     });
+  }
+
+  function showNameGate() {
+    const gate = document.createElement('div');
+    gate.id = 'name-gate';
+    gate.setAttribute('role', 'dialog');
+    gate.setAttribute('aria-labelledby', 'gate-label');
+    gate.innerHTML =
+      '<form id="gate-form" autocomplete="off">' +
+        '<label id="gate-label" for="gate-input"></label>' +
+        '<input id="gate-input" type="text" maxlength="24" autocomplete="given-name">' +
+        '<div class="gate-actions">' +
+          '<button type="submit" class="nav-btn"></button>' +
+          '<button type="button" id="gate-skip" class="nav-btn nav-btn--ghost"></button>' +
+        '</div>' +
+        '<div class="gate-lang" role="group"></div>' +
+      '</form>';
+    document.body.appendChild(gate);
+
+    const input = gate.querySelector('#gate-input');
+    const gateLang = gate.querySelector('.gate-lang');
+    LANGS.forEach(function(l) {            // on peut choisir la langue dès la question du prénom
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'nav-btn nav-btn--ghost gate-lang-btn'; b.dataset.lang = l[0]; b.textContent = l[1];
+      b.addEventListener('click', function() { setLang(l[0]); });
+      gateLang.appendChild(b);
+    });
+    gateRender = function() {
+      gate.querySelector('#gate-label').textContent = t('gateLabel');
+      input.placeholder = t('gatePlaceholder');
+      gate.querySelector('button[type="submit"]').textContent = t('gateEnter');
+      gate.querySelector('#gate-skip').textContent = t('gateSkip');
+      gateLang.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
+    };
+    gateRender();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      gate.classList.add('in');
+      input.focus({ preventScroll: true });
+    }));
+
+    function finish(name) {
+      visitorName = (name || '').trim();
+      updatePseudo();
+      gateRender = null;
+      gate.classList.remove('in');
+      gate.classList.add('out');
+      gateOpen = false;
+      revealSite();
+      setTimeout(() => gate.remove(), 900);
+    }
+
+    gate.querySelector('#gate-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      finish(input.value);
+    });
+    gate.querySelector('#gate-skip').addEventListener('click', function() { finish(''); });
   }
 
   // =====================

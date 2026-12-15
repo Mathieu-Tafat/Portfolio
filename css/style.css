@@ -873,7 +873,7 @@ a:hover {
   .top-link { flex: 0 0 auto; }
   .nav-btn { font-size: 13px; letter-spacing: 1px; padding: 0.5em 0.9em; }
   #pdp { height: 40px; width: 40px; }
-  #pseudo { max-width: 9em; }
+  #pseudo { max-width: 6.5em; }
   #topbar-right { gap: 8px; }
 
   .splide {
@@ -941,7 +941,7 @@ a:hover {
   #topbar { padding: 8px 10px; }
   :root { --bar-font: 12px; }
   .top-link, #pseudo, #clock { letter-spacing: 0.5px; }
-  #pseudo { max-width: 9em; }
+  #pseudo { max-width: 5em; }
   #topbar-right { gap: 6px; }
   #pdp { height: 34px; width: 34px; }
   .og-skills-row { flex-direction: column; gap: 2px; }
