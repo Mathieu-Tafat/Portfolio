@@ -845,7 +845,8 @@ document.addEventListener('DOMContentLoaded', function () {
           text: "Cover de la musique « Chérie Stop ! » de Nathana. Photographie avec un effet spécial pratique réalisé sur le t-shirt."
         }
       ]
-    }
+    },
+    { title: "Mots fléchés", jp: "クロスワード", mots: true }
   ];
 
   // Tag en japonais sur chaque slide : le titre de la catégorie
@@ -1365,6 +1366,7 @@ document.addEventListener('DOMContentLoaded', function () {
       </div>
     `;
 
+    window.Mots.secret(overlayContent.querySelector('.og-skills'));
     const form   = document.getElementById('og-contact-form');
     const status = form.querySelector('.og-contact-status');
 
@@ -1436,6 +1438,12 @@ document.addEventListener('DOMContentLoaded', function () {
   // BUILD GRID (générique : une catégorie ou "Travaux")
   // =====================
   function buildGrid(data) {
+    if (data.mots) {
+      currentData = null;
+      overlayContent.innerHTML = '<h2 class="og-header" id="og-title" tabindex="-1">Mots fléchés</h2>';
+      window.Mots.build(overlayContent);
+      return;
+    }
     currentData  = data;
     gridFocusIdx = 0;
 
