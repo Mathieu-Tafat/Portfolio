@@ -266,17 +266,18 @@ document.addEventListener('DOMContentLoaded', function () {
   // =====================
   const intro = document.createElement('div');
   intro.id = 'intro';
-  intro.innerHTML = '<div id="intro-name"><span class="intro-big">Mathieu Tafat</span><span class="intro-sub">' + esc(t('introSub')) + '</span></div>';
+  intro.innerHTML = '<div id="intro-name"><img class="intro-big intro-logo" src="img/pdp.png" alt="Mathieu Tafat"></div>';
   document.body.appendChild(intro);
 
   // Nom = 86 % de la largeur d'écran ; la ligne du dessous est étalée pour faire exactement la même largeur
   function fitIntro() {
     if (!intro.isConnected) return;
     const big = intro.querySelector('.intro-big'), sub = intro.querySelector('.intro-sub');
-    if (!big || !sub) return;
-    const target = Math.min(window.innerWidth * 0.86, 1500);
+    if (!big) return;
+    const target = big.classList.contains('intro-logo') ? Math.min(window.innerWidth * 0.5, window.innerHeight * 0.4, 420) : Math.min(window.innerWidth * 0.86, 1500);   // logo : taille raisonnable
     big.style.fontSize = '100px';
     big.style.fontSize = (100 * target / big.getBoundingClientRect().width).toFixed(2) + 'px';
+    if (!sub) return;   // plus de ligne sous le logo
     const nameW = big.getBoundingClientRect().width;
     sub.style.letterSpacing = '0px';
     sub.style.marginRight = '0px';
@@ -309,7 +310,7 @@ document.addEventListener('DOMContentLoaded', function () {
     el.style.pointerEvents = 'none';
   });
 
-  setTimeout(() => { intro.classList.add('intro-visible'); }, 100);
+  setTimeout(() => { intro.classList.add('intro-visible'); }, 1000);   // le logo attend 1 s avant d'apparaître
 
   let gateOpen = true; // tant que le prénom n'est pas saisi, le clavier ne pilote pas le site
 
@@ -941,8 +942,8 @@ document.addEventListener('DOMContentLoaded', function () {
     next();
   }
 
-  const MIN_INTRO_TIME = 2200;
-  const MAX_INTRO_TIME = isTouch ? 5000 : 8000;
+  const MIN_INTRO_TIME = 4700;   // 1 s d'attente + 3 s d'apparition + 0,7 s à 100 %   // le logo a le temps d'apparaître lentement
+  const MAX_INTRO_TIME = isTouch ? 9000 : 11000;
 
   const introStart = Date.now();
   let introEnded = false;
@@ -951,10 +952,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (introEnded) return;
     introEnded = true;
     intro.classList.add('intro-out');
-    setTimeout(() => { intro.remove(); showNameGate(); warmVideosInBackground(); }, 1000);
+    setTimeout(() => { intro.remove(); showNameGate(); warmVideosInBackground(); }, 2000);   // fondu de sortie de 2 s
   }
 
-  const maxTimer = setTimeout(endIntro, MAX_INTRO_TIME);
+  const maxTimer = setTimeout(endIntro, MIN_INTRO_TIME);   // durée fixe : le chargement des médias continue derrière
 
   if (!liteMode) preloadAllMedia(SLIDE_DATA, () => {
     const elapsed = Date.now() - introStart;

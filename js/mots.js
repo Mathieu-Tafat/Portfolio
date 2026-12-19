@@ -31,7 +31,15 @@ window.Mots = (function () {
   .mf-cell small{position:absolute;top:0;left:2px;font-size:9px;pointer-events:none}
   .mf-clue{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;overflow:hidden;background:var(--accent);color:#fff;font:max(6px,calc(var(--c)*.145))/1.15 "Quintessential",serif;border-width:1px;line-height:1.15;text-align:center;hyphens:manual}
   .mf-grid .mf-long{font-size:max(5.5px,calc(var(--c)*.125));line-height:1.05}
-  .mf-big{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:min(460px,84vw);padding:32px 24px;border:2px solid var(--accent);background:var(--paper,#220808);color:var(--ink,#fff);font:clamp(24px,4vw,36px)/1.3 "Quintessential",serif;text-align:center}
+  .mf{position:relative}
+  .mf-lens{position:fixed;z-index:99999;width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;pointer-events:none;color:var(--ink,#fff);animation:mf-lens .25s cubic-bezier(.2,1.4,.4,1) both;
+  box-shadow:-3px 0 0 rgba(255,26,58,.9),3px 0 0 rgba(120,0,24,.9),0 14px 36px rgba(0,0,0,.5)}
+  .mf-lens .mf-grid{filter:drop-shadow(-1.2px 0 rgba(255,30,60,.6))}
+  .mf-lens .mf-clue{transform:none!important}
+  .mf-lens .lf{background:rgba(255,26,58,.3)}
+  body:has(>.mf-lens) #overlay-content>.mf>.mf-grid{transform:none!important}
+  @keyframes mf-lens{from{transform:scale(.2);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.mf-lens{animation:none}}
   html.light-mode .mf-clue{color:var(--ink)}
   .mf-secret{margin-top:32px;font-family:"Quintessential",serif;color:var(--ink,#fff)}
   .mf-secret div{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin-top:8px}
@@ -64,15 +72,6 @@ window.Mots = (function () {
     const at = k => root.querySelector('input[data-k="' + k + '"]');
     const keys = n => [...W[n][0]].map((_, i) => (W[n][1] + (W[n][3] === 'v' ? i : 0)) + ',' + (W[n][2] + (W[n][3] === 'h' ? i : 0)));
     const step = (k, d) => { const a = keys(cur), next = a[a.indexOf(k) + d]; if (next) at(next).focus(); };
-    root.addEventListener('click', e => {
-      const open = root.querySelector('.mf-big'), q = e.target.closest('.mf-clue');
-      if (open) open.remove();
-      if (!q) return;
-      const big = document.createElement('button');
-      big.type = 'button'; big.className = 'mf-big';
-      big.textContent = q.firstChild.textContent;
-      root.appendChild(big); big.focus();
-    });
     root.addEventListener('focusin', e => {
       const k = e.target.dataset.k; if (!k) return;
       if (!cells[k].words.includes(cur)) cur = cells[k].words[0];
@@ -211,6 +210,50 @@ window.Mots = (function () {
       place(x, y, a + Math.PI / 2);
     })(0);
   }
+
+  /* Loupe sur toute la page : un clic (hors cases à remplir et boutons) la fait apparaître ; elle suit ensuite la souris avec
+     un léger retard et agrandit tout ce qu'elle survole (copie vivante du contenu). Un nouveau clic ou Échap la range. */
+  (function () {
+    const ZOOM = 2.6;
+    let lens = null, inner = null, src = null, pt = { x: 0, y: 0 }, lc = { x: 0, y: 0 }, size = 0;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const close = () => { if (lens) lens.remove(); lens = inner = src = null; };
+    const sync = () => {
+      const a = src.querySelectorAll('input'), b = inner.querySelectorAll('input'), act = document.activeElement;
+      a.forEach((x, i) => { const d = b[i]; if (!d) return; if (d.value !== x.value) d.value = x.value; d.classList.toggle('lf', x === act); });
+    };
+    function tick() {
+      if (!lens || !src.isConnected) { close(); return; }
+      requestAnimationFrame(tick);
+      sync();
+      lc.x += (pt.x - lc.x) * 0.16; lc.y += (pt.y - lc.y) * 0.16;   // petit retard
+      const C = src.getBoundingClientRect(), cx = clamp(lc.x, 0, innerWidth), cy = clamp(lc.y, 0, innerHeight);
+      lens.style.left = (cx - size / 2) + 'px';
+      lens.style.top = (cy - size / 2) + 'px';
+      inner.style.transform = 'translate(' + (size / 2 - (cx - C.left) * ZOOM) + 'px,' + (size / 2 - (cy - C.top) * ZOOM) + 'px) scale(' + ZOOM + ')';
+    }
+    document.addEventListener('click', e => {
+      const page = document.getElementById('overlay-content');
+      if (!page || !page.querySelector('.mf') || !e.target.closest('#overlay-box')) return;
+      if (e.target.closest('input, textarea, select, a, #overlay-hint') || (e.target.closest('button') && !e.target.closest('.mf-clue'))) return;
+      if (lens) { close(); return; }
+      src = page;
+      size = Math.min(400, innerWidth - 16, innerHeight - 16);
+      pt = { x: e.clientX, y: e.clientY - (e.pointerType === 'touch' ? 90 : 0) }; lc = { x: pt.x, y: pt.y };
+      lens = document.createElement('div');
+      lens.className = 'mf-lens'; lens.setAttribute('aria-hidden', 'true'); lens.inert = true;
+      lens.style.setProperty('--d', size + 'px');
+      const bg = getComputedStyle(document.getElementById('overlay-box')).backgroundColor;
+      lens.style.background = bg && bg !== 'rgba(0, 0, 0, 0)' ? bg : '#220808';
+      inner = page.cloneNode(true);
+      inner.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));   // (la racine garde son id pour garder son style)
+      inner.style.cssText = 'position:absolute;left:0;top:0;margin:0;transform-origin:0 0;width:' + page.offsetWidth + 'px;height:' + page.offsetHeight + 'px';
+      lens.appendChild(inner); document.body.appendChild(lens);
+      tick();
+    });
+    document.addEventListener('pointermove', e => { pt.x = e.clientX; pt.y = e.clientY - (e.pointerType === 'touch' ? 90 : 0); }, { passive: true });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && lens) { close(); e.stopPropagation(); e.stopImmediatePropagation(); } }, true);
+  })();
 
   return { build: build, secret: secret };
 })();

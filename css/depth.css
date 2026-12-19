@@ -55,3 +55,11 @@ html:not(.lite-mode):not(.light-mode) body:has(#overlay.show .og-grid) #bg-canva
 html:not(.lite-mode):not(.light-mode) #overlay-box:has(.og-grid) {
   background: radial-gradient(ellipse at 50% 45%, rgba(60, 4, 12, 0.35), rgba(14, 1, 5, 0.55) 95%);
 }
+
+/* ---- intro : le logo remplace le nom (sa largeur suit la taille de police, ajustée par script.js) ---- */
+.intro-logo { display: block; width: 5em; height: auto; max-width: none; }
+
+/* ---- lancement : fond noir et logo seul (le logo apparaît en fondu sur le noir) ---- */
+#intro { background: rgba(0, 0, 0, 0.86); opacity: 1; transition: opacity 2s ease; }   /* fond noir un peu transparent ; disparition : 2 s */
+#intro .intro-logo { opacity: 0; transition: opacity 3s ease; }   /* apparition : 3 s */
+#intro.intro-visible .intro-logo { opacity: 1; }
