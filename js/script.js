@@ -533,6 +533,12 @@ document.addEventListener('DOMContentLoaded', function () {
           src: "img/stagerennes2/planegalite.png",
           caption: "Plan Action Égalité 2025-2028",
           text: "Mise en page de verbatims rapportant des propos problématiques entendus sur le campus, dans le cadre du plan d'action Égalité de Rennes 2. L'objectif était de faire ressortir la violence de ces paroles par une disposition dynamique des textes. J'ai réalisé la structure de mise en page à partir d'une sélection de typographies, tandis que le graphiste responsable du document a défini le traitement esthétique final."
+        },
+        {
+          src: "img/signaletique/1.jpg",
+          medias: ["img/signaletique/1.jpg", "img/signaletique/2.jpg", "img/signaletique/3.jpg", "img/signaletique/4.jpg", "img/signaletique/5.jpg"],
+          caption: "Signalétique bâtiment",
+          text: "En tant que graphiste indépendant, j'ai été missionné par le Service Communication de l'Université Rennes 2 pour concevoir la signalétique d'un nouveau bâtiment de la fac. Les délais étaient courts et le projet comportait plusieurs contraintes : les dimensions des panneaux, la position des entrées et la traduction en breton. J'ai également réalisé toute la petite signalétique : stickers sur les bâtiments, bandeaux, drapeaux, etc. Les images présentent le résultat."
         }
       ]
     },
@@ -1417,7 +1423,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     ratio = Math.min(ratio, GRID_MAX_RATIO);   // les formats verticaux ne prennent plus toute la hauteur
 
-    const cellWidth = cell.getBoundingClientRect().width;
+    const cellWidth = cell.offsetWidth;   // largeur réelle, sans les effets 3D
     const targetHeight = cellWidth * ratio;
 
     const styles   = window.getComputedStyle(grid);

@@ -141,6 +141,10 @@ window.I18N = {
         caption: "Equality Action Plan 2025–2028",
         text: "Layout of verbatim quotes reporting problematic remarks overheard on campus, as part of Rennes 2's Equality action plan. The aim was to bring out the violence of these words through a dynamic arrangement of the text. I designed the layout structure using a selection of typefaces, while the graphic designer in charge of the document defined the final aesthetic treatment."
       },
+      "img/signaletique/1.jpg": {
+        caption: "Building signage",
+        text: "As an independent graphic designer, I was commissioned by the Rennes 2 University Communication Department to design the signage for a new university building. Deadlines were tight and the project came with several constraints: the dimensions of the signs, the positions of the entrances and the translation into Breton. I also created all the smaller signage: stickers on the buildings, banners, flags, etc. The images show the result."
+      },
 
       /* ---------- Jeux-vidéo ---------- */
       "img/jeuvideo/MUR.mp4": {
@@ -325,6 +329,10 @@ window.I18N = {
       "img/stagerennes2/planegalite.png": {
         caption: "平等行動計画 2025–2028",
         text: "レンヌ第2大学の「平等」行動計画の一環として、キャンパス内で耳にした問題のある発言をそのまま記した証言(ヴェルバティム)をレイアウトしました。文字をダイナミックに配置することで、これらの言葉の暴力性を浮かび上がらせることが狙いでした。書体を選んでレイアウトの構造をつくり、最終的なビジュアル処理は文書の担当グラフィックデザイナーが決めました。"
+      },
+      "img/signaletique/1.jpg": {
+        caption: "建物のサイン計画",
+        text: "フリーランスのグラフィックデザイナーとして、レンヌ第2大学の広報部から依頼を受け、大学の新しい建物のサイン計画を担当しました。納期は短く、看板の寸法、入口の位置、ブルトン語への翻訳といった複数の制約がありました。建物に貼るステッカー、バナー、フラッグなど、小さなサインもすべて制作しました。画像は完成したものです。"
       },
 
       /* ---------- Jeux-vidéo ---------- */

@@ -1,0 +1,57 @@
+/* ===== Profondeur légère : grilles de projets en mur courbe + hub =====
+   Aucune animation continue (rien ne tourne en boucle) : seulement l'arrivée des cartes à l'ouverture.
+   Pour tout annuler : retirer css/depth.css et js/depth.js de index.html. */
+
+/* ---- grilles : cartes tournées vers le centre, reculées sur les bords ---- */
+.og-grid { position: relative; perspective: 1100px; perspective-origin: 50% 30%; gap: 32px; padding: 48px 48px 56px;   /* la marge doit être plus grande que le halo, sinon il est coupé par le bord de la grille */ }
+.og-cell {
+  transform: translateZ(var(--z, 0px)) rotateY(calc(var(--ry, 0deg) + var(--mx, 0) * 3.8deg)) rotateX(calc(var(--my, 0) * -3.2deg));   /* suit la souris, comme les mots fléchés */
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 18px rgba(255, 26, 58, 0.25);
+  transition: box-shadow 0.25s ease, translate 0.25s ease;
+}
+.og-cell--arrive { animation: og-fly 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(var(--n, 0) * 50ms); }
+@keyframes og-fly { from { opacity: 0; transform: translateZ(-900px) rotateY(var(--ry, 0deg)); } }
+.og-cell:hover, .og-cell--focused { translate: 0 -5px; box-shadow: 0 0 0 2px var(--accent), 0 0 26px rgba(255, 26, 58, 0.5); }
+html.light-mode .og-cell { box-shadow: 0 0 0 1px rgba(4, 34, 43, 0.3), 0 0 18px rgba(0, 213, 242, 0.35); }
+html.light-mode .og-cell:hover, html.light-mode .og-cell--focused { box-shadow: 0 0 0 2px var(--accent), 0 0 26px rgba(0, 213, 242, 0.6); }
+html.lite-mode .og-grid { perspective: none; }
+html.lite-mode .og-cell { transform: none; animation: none; box-shadow: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { .og-grid { perspective: none; } .og-cell { transform: none; animation: none; } }
+
+/* ---- hub : relief statique (rien ne bouge avec la souris) ----
+   Chaque carte a une profondeur (--d : 0 = loin, 1 = près) : plus elle est grande, plus son ombre est large et décollée.
+   Le fond est assombri et voilé sur les bords pour paraître lointain. */
+@media (min-width: 769px) and (hover: hover) {
+  html:not(.lite-mode) .splide__slide::after {
+    display: block; content: ""; position: absolute; z-index: -1;
+    inset: 5% 3% -3% 3%;
+    background: rgba(0, 0, 0, 0.6); filter: blur(calc(6px + var(--d, 0.5) * 14px));
+    translate: calc(4px + var(--d, 0.5) * 8px) calc(6px + var(--d, 0.5) * 14px);
+    pointer-events: none;
+  }
+  html.light-mode:not(.lite-mode) .splide__slide::after { background: rgba(4, 34, 43, 0.28); }
+  html:not(.lite-mode):not(.light-mode) #bg-canvas { opacity: 0.6; }
+  html:not(.lite-mode):not(.light-mode) body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse 75% 70% at 50% 48%, rgba(18, 0, 10, 0) 25%, rgba(18, 0, 10, 0.75) 100%);
+  }
+}
+
+/* ---- mots fléchés : la grille suit la souris très légèrement ---- */
+@media (hover: hover) {
+  html:not(.lite-mode) .mf { perspective: 1100px; }
+  html:not(.lite-mode) .mf-grid {
+    transform-style: preserve-3d;
+    transform: rotateX(calc(var(--my, 0) * -2.2deg)) rotateY(calc(var(--mx, 0) * 2.6deg));
+  }
+  html:not(.lite-mode) .mf-clue { transform: translateZ(10px); }
+}
+
+/* ---- fond des catégories : seulement le fond animé du hub, un peu assombri et légèrement flou ----
+   Tout le reste du hub (cartes, barre du haut, bandeau, cibles) est masqué derrière les projets.
+   Plus ou moins sombre : les 0.35 / 0.55 ; plus ou moins flou : le 4px ; pour revenir au fond plein : supprimer ce bloc. */
+html:not(.lite-mode) body:has(#overlay.show) :is(.splide, #topbar, #ticker, #site-footer, #targets, #bgbar, #lite-banner) { opacity: 0 !important; visibility: hidden; }
+html:not(.lite-mode):not(.light-mode) body:has(#overlay.show .og-grid) #bg-canvas { opacity: 1; filter: blur(4px); transform: scale(1.05); }
+html:not(.lite-mode):not(.light-mode) #overlay-box:has(.og-grid) {
+  background: radial-gradient(ellipse at 50% 45%, rgba(60, 4, 12, 0.35), rgba(14, 1, 5, 0.55) 95%);
+}
