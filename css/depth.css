@@ -57,7 +57,7 @@ html:not(.lite-mode):not(.light-mode) #overlay-box:has(.og-grid) {
 }
 
 /* ---- intro : le logo remplace le nom (sa largeur suit la taille de police, ajustée par script.js) ---- */
-.intro-logo { display: block; width: 5em; height: auto; max-width: none; }
+.intro-logo { display: block; width: 5em; height: auto; max-width: none; filter: drop-shadow(0 0 18px rgba(255, 26, 58, 0.75)) drop-shadow(0 0 60px rgba(255, 26, 58, 0.45)); }   /* halo rouge : les deux valeurs de flou et d'opacité se règlent ici */
 
 /* ---- lancement : fond noir et logo seul (le logo apparaît en fondu sur le noir) ---- */
 #intro { background: rgba(0, 0, 0, 0.86); opacity: 1; transition: opacity 2s ease; }   /* fond noir un peu transparent ; disparition : 2 s */
