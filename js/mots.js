@@ -68,14 +68,14 @@ window.Mots = (function () {
   @media(hover:none){.mf-walker{pointer-events:auto}.mf-walker::before{content:"";position:absolute;inset:-20px}}
   html.lite-mode .mf-walkers{display:none}
   .mf-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;pointer-events:none}
-  .mf-links line{stroke:var(--accent,#ff1a3a);stroke-width:1;stroke-dasharray:3 3}
+  .mf-links line{stroke:var(--accent,#ff1a3a);stroke-width:1.3}
   .mf-links circle{fill:none;stroke:var(--accent,#ff1a3a);stroke-width:1.5}
   html.light-mode .mf-links line,html.light-mode .mf-links circle{stroke:var(--accent-text,#00718a)}
   .mf-lens .mf-links{opacity:1}
   .mf-disk{position:absolute;inset:0;border-radius:50%;overflow:hidden}
-  .mf-disk::before,.mf-disk::after{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;pointer-events:none}
-  .mf-disk::before{-webkit-backdrop-filter:blur(1.6px);backdrop-filter:blur(1.6px);-webkit-mask-image:radial-gradient(circle,transparent 52%,#000 82%);mask-image:radial-gradient(circle,transparent 52%,#000 82%)}
-  .mf-disk::after{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-mask-image:radial-gradient(circle,transparent 74%,#000 100%);mask-image:radial-gradient(circle,transparent 74%,#000 100%)}
+  .mf-lens::before,.mf-lens::after{content:"";position:absolute;inset:0;z-index:2;border-radius:50%;pointer-events:none}
+  .mf-lens::before{-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);-webkit-mask-image:radial-gradient(closest-side,transparent 42%,#000 86%);mask-image:radial-gradient(closest-side,transparent 42%,#000 86%)}
+  .mf-lens::after{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:radial-gradient(closest-side,transparent 68%,#000 100%);mask-image:radial-gradient(closest-side,transparent 68%,#000 100%)}
   .mf-disk.fish{filter:url(#mf-fish)}
   .mf-lens .mf-grid{filter:drop-shadow(-1.2px 0 rgba(255,30,60,.6))}
   .mf-lens,.mf-lens *,.mf-card{pointer-events:none!important}
@@ -279,8 +279,10 @@ window.Mots = (function () {
     layer.querySelectorAll('.mf-walker').forEach((el, i, all) => {
       let st = el._s;
       if (!st) st = el._s = { x: Math.random() * Math.max(1, Wd - 12), y: 20 + Math.random() * Math.max(1, Ht - 36), ty: 0, v: calm ? 0 : 230 + Math.random() * 170, dir: Math.random() < .5 ? -1 : 1, ph: Math.random() * 6, t: 0 };
-      // il s'arrête dès que la loupe passe dessus : on peut lire son indice
-      const frozen = !!lensInfo && Math.hypot(L.left + st.x + 3.5 - lensInfo.x, L.top + st.y + 5 - lensInfo.y) < lensInfo.r;
+      // il s'arrête 5 s dès que la loupe passe dessus : le temps de remonter le trait jusqu'à la case
+      const over = !!lensInfo && Math.hypot(L.left + st.x + 3.5 - lensInfo.x, L.top + st.y + 5 - lensInfo.y) < 45;   // « survolé » = le centre de la loupe est sur lui
+      if (over && ts >= (st.cool || 0)) { st.until = ts + 5000; st.cool = ts + 6500; }   // survolé : il s'arrête 5 s
+      const frozen = ts < (st.until || 0);
       if (!calm && !frozen) {
         st.t -= dt;
         if (st.t <= 0) {   // ils courent comme des fous : demi-tour et nouvelle hauteur au hasard, toutes les 0,3 à 1,3 s
@@ -302,6 +304,7 @@ window.Mots = (function () {
         ln.setAttribute('x1', (st.x + 3.5).toFixed(1)); ln.setAttribute('y1', (st.y + 5).toFixed(1)); ln.setAttribute('x2', x2); ln.setAttribute('y2', y2);
         ci.setAttribute('cx', x2); ci.setAttribute('cy', y2);
       }
+      if (g) g.setAttribute('opacity', frozen ? '1' : '0');   // trait visible seulement pour le personnage arrêté
     });
   }
 
@@ -344,6 +347,7 @@ window.Mots = (function () {
       ow.forEach((el, i) => { if (cw[i]) cw[i].style.cssText = el.style.cssText; });   // personnages synchronisés
       const og = src.querySelectorAll('.mf-links g'), cg = inner.querySelectorAll('.mf-links g');
       og.forEach((g, i) => { const t = cg[i]; if (!t) return;
+        t.setAttribute('opacity', g.getAttribute('opacity') || '0');
         ['x1', 'y1', 'x2', 'y2'].forEach(k => t.firstElementChild.setAttribute(k, g.firstElementChild.getAttribute(k)));
         ['cx', 'cy'].forEach(k => t.lastElementChild.setAttribute(k, g.lastElementChild.getAttribute(k))); });
       lc.x += (pt.x - lc.x) * 0.16; lc.y += (pt.y - lc.y) * 0.16;   // petit retard
@@ -409,7 +413,7 @@ window.Mots = (function () {
     document.addEventListener('click', e => { if (e.target.closest('#overlay-hint')) shut(); }, true);
     /* filet de sécurité : toute loupe ou bulle qui traîne hors de la page des mots fléchés est supprimée */
     setInterval(() => { if (!document.querySelector('#overlay.show .mf')) document.querySelectorAll('.mf-lens, .mf-card').forEach(n => n.remove()); }, 300);
-    console.info('mots.js : loupe v13');   // pour vérifier dans la console que le bon fichier est chargé
+    console.info('mots.js : loupe v14');   // pour vérifier dans la console que le bon fichier est chargé
     document.addEventListener('pointermove', e => { pt.x = e.clientX; pt.y = e.clientY - (e.pointerType === 'touch' ? 90 : 0); }, { passive: true });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && lens) { close(); e.stopPropagation(); e.stopImmediatePropagation(); } }, true);
   })();
